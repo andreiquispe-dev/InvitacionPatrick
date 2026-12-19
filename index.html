@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promoción 2026 "Natus Vincere" | I.E. Libertador Simón Bolívar</title>
+  <meta name="description" content="Invitación oficial a la Ceremonia y Fiesta de Promoción 2026 Natus Vincere - 5to. B - I.E. Libertador Simón Bolívar." />
+
+  <!-- Tipografías elegantes de gala (con respaldo del sistema si no hay internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #071124;
+      --bg-royal: #0d2147;
+      --bg-card: rgba(13, 29, 60, 0.72);
+      --gold-light: #f6e29c;
+      --gold: #d4af37;
+      --gold-dark: #9e7b1c;
+      --text-main: #f5f2ea;
+      --text-muted: #c8cedb;
+      --border-gold: rgba(212, 175, 55, 0.38);
+      --shadow-gold: 0 18px 45px rgba(0, 0, 0, 0.45), 0 0 28px rgba(212, 175, 55, 0.14);
+      --radius: 18px;
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 20% 10%, #16336b 0%, var(--bg-deep) 48%, #040914 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Lienzo de partículas y confeti */
+    #particlesCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #particlesCanvas { z-index: 0; }
+    #confettiCanvas { z-index: 60; }
+
+    /* ================= PANTALLA DE BIENVENIDA ================= */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.18) 0%, transparent 45%),
+        linear-gradient(160deg, #060f20 0%, #0d2248 50%, #050b16 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+    }
+
+    .welcome-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      padding: 46px 32px;
+      border-radius: 26px;
+      background: rgba(9, 20, 42, 0.82);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-gold);
+      backdrop-filter: blur(12px);
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(246, 226, 156, 0.22);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 6px 16px;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .welcome-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 6vw, 2.9rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff6d1 0%, var(--gold) 55%, #b98d22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .welcome-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: #0b162d;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold-light);
+      font-weight: 500;
+      font-size: 0.88rem;
+      padding: 12px 24px;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* ================= CONTROL DE MÚSICA FLOTANTE ================= */
+    .music-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(9, 20, 42, 0.88);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .music-fab:hover {
+      transform: scale(1.08);
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    .music-fab.playing {
+      animation: pulseGold 2s infinite;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+    }
+
+    /* ================= CONTENIDO PRINCIPAL ================= */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 18px 90px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 20px 28px;
+    }
+
+    .institution {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .level-grade {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .promo-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .promo-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.3rem, 7vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff8d9 0%, var(--gold) 52%, #a67e19 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 6px 0 4px;
+      text-shadow: 0 6px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .promo-meaning {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      font-style: italic;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .quote-box {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.8vw, 1.4rem);
+      font-style: italic;
+      color: var(--text-main);
+    }
+
+    .hero-invite-text {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ================= MARCO DE FOTOGRAFÍA PROTAGONISTA ================= */
+    .photo-section {
+      margin: 26px auto 40px;
+    }
+
+    .photo-frame {
+      position: relative;
+      padding: 14px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.35), rgba(13, 33, 71, 0.8), rgba(212, 175, 55, 0.25));
+      box-shadow: var(--shadow-gold);
+    }
+
+    .photo-inner {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0a1428;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .photo-caption {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-top: 14px;
+      padding: 0 10px;
+    }
+
+    /* ================= SECCIONES / TARJETAS ================= */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 3.8vw, 1.9rem);
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .section-divider {
+      width: 90px;
+      height: 2px;
+      margin: 0 auto 24px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ================= CUENTA REGRESIVA ================= */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .time-box {
+      background: rgba(6, 15, 32, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 14px;
+      padding: 18px 8px;
+      text-align: center;
+    }
+
+    .time-value {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .countdown-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .celebration-banner {
+      text-align: center;
+      padding: 18px;
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+    }
+
+    /* ================= PROGRAMA / DETALLES ================= */
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .event-card {
+      background: rgba(6, 15, 32, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 16px;
+      padding: 26px 22px;
+      text-align: center;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .event-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .event-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .event-info {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .event-info span {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .event-card .btn-outline {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+    }
+
+    /* ================= INTEGRANTES Y TUTORES ================= */
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px 18px;
+      margin-bottom: 28px;
+    }
+
+    .student-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+
+    .student-item:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--border-gold);
+    }
+
+    .student-num {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--gold);
+      min-width: 24px;
+    }
+
+    .tutors-box {
+      text-align: center;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-gold);
+    }
+
+    .tutors-label {
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .tutors-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* ================= ACCIONES (RSVP Y COMPARTIR) ================= */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .closing-message {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      font-style: italic;
+      color: var(--gold-light);
+      max-width: 620px;
+      margin: 0 auto 12px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* Toast de notificación */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(9, 20, 42, 0.96);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 120;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Animaciones de entrada al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 560px) {
+      .countdown-grid {
+        gap: 8px;
+      }
+      .time-box {
+        padding: 14px 4px;
+      }
+      .glass-card {
+        padding: 24px 16px;
+      }
+      .welcome-card {
+        padding: 36px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondos animados -->
+  <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+  <div id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-card">
+      <div class="welcome-badge">I.E. Libertador Simón Bolívar • 5to. “B”</div>
+      <h1 class="welcome-title">¡Estás invitado!</h1>
+      <p class="welcome-subtitle">
+        Ceremonia y Fiesta de Promoción 2026<br />
+        “Natus Vincere” (Nacidos para Vencer)
+      </p>
+      <button id="openInviteBtn" class="btn-gold" type="button">
+        Descubrir la invitación
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE MÚSICA -->
+  <button id="musicToggleBtn" class="music-fab" type="button" aria-label="Activar o desactivar música" title="Música ambiental">
+    <svg id="musicIconOff" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+    <svg id="musicIconOn" style="display:none;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
+
+  <!-- CONTENIDO PRINCIPAL DE LA INVITACIÓN -->
+  <main class="container">
+
+    <!-- ENCABEZADO / HERO -->
+    <header class="hero reveal">
+      <div class="institution">I.E. Libertador Simón Bolívar</div>
+      <div class="level-grade">Nivel Secundario • 5to. “B”</div>
+
+      <div class="promo-label">Promoción 2026</div>
+      <h1 class="promo-name">“Natus Vincere”</h1>
+      <div class="promo-meaning">(Nacidos para Vencer)</div>
+
+      <blockquote class="quote-box">
+        “Los grandes logros comienzan con un adiós que nos impulsa a seguir soñando”.
+      </blockquote>
+
+      <p class="hero-invite-text">
+        “Porque cada logro es el resultado de un esfuerzo compartido”.<br />
+        Tenemos el agrado de invitarte a celebrar juntos nuestra <strong>Ceremonia y Fiesta de Promoción</strong>.
+      </p>
+    </header>
+
+    <!-- FOTOGRAFÍA PROTAGONISTA DE LA PROMOCIÓN -->
+    <section class="photo-section reveal" aria-label="Fotografía oficial de la promoción">
+      <div class="photo-frame">
+        <div class="photo-inner">
+          <!-- La imagen se mantiene original, sin recortar ni alterar rostros -->
+          <img id="promoPhoto" src="1000057427.jpg" alt="Integrantes de la Promoción 2026 Natus Vincere - I.E. Libertador Simón Bolívar" />
+        </div>
+      </div>
+      <p class="photo-caption">
+        Promoción 2026 “Natus Vincere” — 5to. “B”, Junín.
+      </p>
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="glass-card reveal" aria-label="Cuenta regresiva">
+      <h2 class="section-title">Falta muy poco</h2>
+      <div class="section-divider"></div>
+      <div id="countdownContainer">
+        <div class="countdown-grid">
+          <div class="time-box">
+            <div id="days" class="time-value">00</div>
+            <div class="time-label">Días</div>
+          </div>
+          <div class="time-box">
+            <div id="hours" class="time-value">00</div>
+            <div class="time-label">Horas</div>
+          </div>
+          <div class="time-box">
+            <div id="minutes" class="time-value">00</div>
+            <div class="time-label">Minutos</div>
+          </div>
+          <div class="time-box">
+            <div id="seconds" class="time-value">00</div>
+            <div class="time-label">Segundos</div>
+          </div>
+        </div>
+        <p class="countdown-note">21 de diciembre de 2026 • Inicio de Ceremonia: 5:30 p.m.</p>
+      </div>
+      <div id="celebrationMessage" class="celebration-banner" style="display:none;">
+        ¡Llegó el gran día! ¡Felicidades Promoción 2026 “Natus Vincere”!
+      </div>
+    </section>
+
+    <!-- PROGRAMA / DETALLES DEL EVENTO -->
+    <section class="glass-card reveal" aria-label="Programa del evento">
+      <h2 class="section-title">Programa</h2>
+      <div class="section-divider"></div>
+
+      <div class="program-grid">
+        <!-- Santa Misa -->
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v5"/><path d="M10 4h4"/><path d="M4 22V12l8-5 8 5v10"/><path d="M9 22v-5a3 3 0 0 1 6 0v5"/>
+            </svg>
+          </div>
+          <h3 class="event-title">Santa Misa</h3>
+          <p class="event-info"><span>Fecha:</span> 21 de diciembre</p>
+          <p class="event-info"><span>Hora:</span> 3:00 p.m.</p>
+          <p class="event-info"><span>Lugar:</span> Iglesia Matriz de Junín</p>
+          <a
+            class="btn-outline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.google.com/maps/search/?api=1&query=Iglesia+Matriz+de+Jun%C3%ADn,+Jun%C3%ADn,+Per%C3%BA">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ver ubicación en Maps
+          </a>
+        </article>
+
+        <!-- Inicio de Ceremonia -->
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <h3 class="event-title">Inicio de Ceremonia</h3>
+          <p class="event-info"><span>Fecha:</span> 21 de diciembre</p>
+          <p class="event-info"><span>Hora:</span> 5:30 p.m.</p>
+          <p class="event-info"><span>Lugar:</span> Neby's Palace</p>
+          <a
+            class="btn-outline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.google.com/maps/search/?api=1&query=Neby's+Palace,+Jun%C3%ADn,+Per%C3%BA">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ver ubicación en Maps
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTEGRANTES Y DOCENTES TUTORES -->
+    <section class="glass-card reveal" aria-label="Integrantes de la promoción">
+      <h2 class="section-title">Integrantes</h2>
+      <div class="section-divider"></div>
+
+      <div id="studentsList" class="students-grid"></div>
+
+      <div class="tutors-box">
+        <div class="tutors-label">Docentes Tutores</div>
+        <div class="tutors-names">
+          Delgado Vargas Heydi Ayme<br />
+          Llanos Angeles Santiago
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMACIÓN Y COMPARTIR -->
+    <section class="glass-card reveal" aria-label="Confirmación y compartir">
+      <p class="closing-message">
+        “Esperamos contar con su presencia, por lo que quedamos muy agradecidos.”
+      </p>
+
+      <div class="actions-row">
+        <button id="rsvpBtn" class="btn-gold" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Confirmar asistencia por WhatsApp
+        </button>
+
+        <button id="shareBtn" class="btn-outline" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Compartir invitación
+        </button>
+
+        <button id="confettiBtn" class="btn-outline" type="button">
+          ¡Lanzar confeti!
+        </button>
+      </div>
+
+      <footer class="footer">
+        I.E. Libertador Simón Bolívar • Promoción 2026 “Natus Vincere” • 5to. “B”
+      </footer>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN FÁCIL DE MODIFICAR
+       - Reemplaza whatsappNumber con tu número en formato internacional
+         (ejemplo para Perú: "51987654321", sin el signo + ni espacios).
+       - Si tienes un archivo MP3 propio en la misma carpeta, pon su nombre
+         en musicFile (ej. "musica.mp3"). Si queda vacío "", se reproducirá
+         una melodía instrumental suave generada con Web Audio API.
+    ===================================================================== */
+    const CONFIG = {
+      fotoPromocion: "1000057427.jpg",
+      fechaEventoISO: "2026-12-21T17:30:00-05:00", // 21 de diciembre de 2026, 5:30 p.m. (Perú)
+      whatsappNumber: "", // <-- COLOCA AQUÍ EL NÚMERO REAL (ej: "519XXXXXXXX")
+      whatsappMensaje: "Hola, confirmo mi asistencia a la Ceremonia y Fiesta de Promoción 2026 'Natus Vincere' del 5to. 'B' de la I.E. Libertador Simón Bolívar. ¡Ahí estaré!",
+      musicFile: "" // <-- Opcional: "cancion.mp3"
+    };
+
+    /* Lista fiel de los 24 integrantes extraída de la IMAGEN 1 */
+    const INTEGRANTES = [
+      "Cajachagua Gomez, Keith Naomi",
+      "Canchihuaman Ramirez, Jeong Seo",
+      "Casaño Yantas, Keyly Danitza",
+      "Chicmana Cruz, Milagros Abigail",
+      "Chuco Vilchez, Anghelo David",
+      "Cordova Raza, Kevin Daniel",
+      "Cruz Machacuay, Dayan Brigitte",
+      "Estrella Guadalupe, Jeray Juana Daniela",
+      "Guillermo Machacuay, Treysi Xiomara",
+      "Guillermo Machacuay, Yenly Cesiveth",
+      "Hurtado Yantas, Marlon Julio",
+      "Jurado Chuco, Jorgeluis Miguel",
+      "Machacuay Inga, Yordie Fernando Eder",
+      "Nolasco Echevarria, Ronjeett Efeer",
+      "Peñaloza Yali, Kenji Jean Pierre",
+      "Poma Laureano, Fabrizzio Decker",
+      "Pucuhuaranga Rosales, Jamile Jacqueline",
+      "Quispe Palomino, Ian Patrick",
+      "Saez Ortega, Treysi Linda Flor",
+      "Simon Romero, Mark Franco",
+      "Soriano Machacuay, Mariana Diana",
+      "Yapias Echevarria, Brenda Pilar",
+      "Zevallos Condor, Dayron Luis",
+      "Zevallos Rosales, Khyara Sayumi"
+    ];
+
+    // Aplicar foto configurada
+    document.getElementById("promoPhoto").src = CONFIG.fotoPromocion;
+
+    // Renderizar integrantes
+    const studentsList = document.getElementById("studentsList");
+    INTEGRANTES.forEach((nombre, i) => {
+      const div = document.createElement("div");
+      div.className = "student-item";
+      div.innerHTML = `<span class="student-num">${i + 1}.</span><span>${nombre}</span>`;
+      studentsList.appendChild(div);
+    });
+
+    // Notificación Toast
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+    }
+
+    /* ================= MÚSICA AMBIENTAL (RESPETA AUTOPLAY) ================= */
+    const musicBtn = document.getElementById("musicToggleBtn");
+    const musicIconOff = document.getElementById("musicIconOff");
+    const musicIconOn = document.getElementById("musicIconOn");
+    let isPlaying = false;
+    let audioEl = null;
+    let audioCtx = null;
+    let melodyInterval = null;
+
+    if (CONFIG.musicFile) {
+      audioEl = new Audio(CONFIG.musicFile);
+      audioEl.loop = true;
+      audioEl.volume = 0.45;
+    }
+
+    function playSoftMelodyNote() {
+      if (!audioCtx) return;
+      const chords = [
+        [261.63, 329.63, 392.00], // C
+        [220.00, 261.63, 329.63], // Am
+        [174.61, 220.00, 261.63], // F
+        [196.00, 246.94, 293.66]  // G
+      ];
+      const now = audioCtx.currentTime;
+      const chord = chords[Math.floor((now / 2.2) % chords.length)];
+      chord.forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.025, now + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.15);
+      });
+    }
+
+    function startMusic() {
+      if (audioEl) {
+        audioEl.play().then(() => setMusicUI(true)).catch(() => {
+          showToast("Toca el botón de música para activarla.");
+        });
+        return;
+      }
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      playSoftMelodyNote();
+      clearInterval(melodyInterval);
+      melodyInterval = setInterval(playSoftMelodyNote, 2200);
+      setMusicUI(true);
+    }
+
+    function stopMusic() {
+      if (audioEl) audioEl.pause();
+      clearInterval(melodyInterval);
+      setMusicUI(false);
+    }
+
+    function setMusicUI(active) {
+      isPlaying = active;
+      musicBtn.classList.toggle("playing", active);
+      musicIconOn.style.display = active ? "block" : "none";
+      musicIconOff.style.display = active ? "none" : "block";
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        stopMusic();
+        showToast("Música pausada");
+      } else {
+        startMusic();
+        showToast("Música activada");
+      }
+    });
+
+    /* ================= PANTALLA DE BIENVENIDA ================= */
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    document.getElementById("openInviteBtn").addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      launchConfetti(90);
+      startMusic();
+    });
+
+    /* ================= CUENTA REGRESIVA ================= */
+    const targetDate = new Date(CONFIG.fechaEventoISO).getTime();
+    const countdownContainer = document.getElementById("countdownContainer");
+    const celebrationMessage = document.getElementById("celebrationMessage");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        countdownContainer.style.display = "none";
+        celebrationMessage.style.display = "block";
+        return;
+      }
+
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================= WHATSAPP RSVP ================= */
+    document.getElementById("rsvpBtn").addEventListener("click", () => {
+      const phone = CONFIG.whatsappNumber.replace(/\D/g, "");
+      if (!phone) {
+        showToast("Configura el número real en CONFIG.whatsappNumber dentro del archivo HTML.");
+        return;
+      }
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(CONFIG.whatsappMensaje)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    /* ================= COMPARTIR INVITACIÓN ================= */
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: "Promoción 2026 'Natus Vincere' | I.E. Libertador Simón Bolívar",
+        text: "Estás invitado a la Ceremonia y Fiesta de Promoción 2026 'Natus Vincere' - 5to. 'B' (21 de diciembre).",
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Enlace copiado al portapapeles.");
+      } catch {
+        showToast("Copia la dirección de tu navegador para compartir esta invitación.");
+      }
+    });
+
+    /* ================= ANIMACIONES AL HACER SCROLL ================= */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    /* ================= PARTÍCULAS DORADAS DE FONDO ================= */
+    const pCanvas = document.getElementById("particlesCanvas");
+    const pCtx = pCanvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvases() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * pCanvas.width,
+        y: Math.random() * pCanvas.height,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -Math.random() * 0.35 - 0.1,
+        a: Math.random() * 0.65 + 0.2
+      }));
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = pCanvas.height + 10;
+          p.x = Math.random() * pCanvas.width;
+        }
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pCtx.fillStyle = `rgba(246, 226, 156, ${p.a})`;
+        pCtx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    /* ================= EFECTO DE CONFETI ================= */
+    const cCanvas = document.getElementById("confettiCanvas");
+    const cCtx = cCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function launchConfetti(count = 75) {
+      const colors = ["#f6e29c", "#d4af37", "#ffffff", "#4a8fe7", "#c99f2c"];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * cCanvas.width,
+          y: -15 - Math.random() * 80,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: Math.random() * 3.5 + 2.2,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8,
+          life: 1
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      confettiPieces = confettiPieces.filter((p) => p.y < cCanvas.height + 20 && p.life > 0);
+      confettiPieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.life -= 0.003;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+
+    document.getElementById("confettiBtn").addEventListener("click", () => launchConfetti(85));
+
+    window.addEventListener("resize", () => {
+      resizeCanvases();
+      initParticles();
+    });
+
+    resizeCanvases();
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
